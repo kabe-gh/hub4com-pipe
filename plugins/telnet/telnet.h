@@ -63,9 +63,11 @@ class TelnetProtocol
     void KeepActive();
 
   public:
+    // see RFC 854 for these codes
     enum {
       cdSE   = 240,
       cdNOP  = 241,
+      cdBREAK= 243,
       cdSB   = 250,
       cdWILL = 251,
       cdWONT = 252,

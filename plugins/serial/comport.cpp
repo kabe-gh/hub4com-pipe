@@ -19,6 +19,10 @@
  *
  *
  * $Log: comport.cpp,v $
+ * - 2026/12/14 kabe
+ * Add HUB_MSG_TYPE_SLEEP (to implement BREAK to serial via telnet)
+ * Initialize outOptions with PIN_STATE_BREAK
+ * 
  * Revision 1.27  2011/07/27 17:08:33  vfrolov
  * Implemented serial port share mode
  *
@@ -315,7 +319,7 @@ ComPort::ComPort(
   , countWaitCommEventOverlapped(0)
   , countXoff(0)
   , escapeOptions(0)
-  , outOptions(0)
+  , outOptions(SO_V2O_PIN_STATE(PIN_STATE_BREAK))
 #ifdef _DEBUG
   , outOptionsRequested(0)
 #endif
@@ -914,6 +918,8 @@ BOOL ComPort::Write(HUB_MSG *pMsg)
     _ASSERTE((~SO_O2V_PIN_STATE(outOptionsRequested) & MASK2VAL(pMsg->u.val)) == 0);
     _ASSERTE(pComIo != NULL);
 
+    //cerr << "ComPort::Write(): Received HUB_MSG_TYPE_SET_PIN_STATE 0x" << std::hex << pMsg->u.val << std::dec << endl;
+    //cerr << "ComPort::Write(): current outOptions=0x" << std::hex << outOptions << std::dec << endl;
     pComIo->SetPinState((WORD)pMsg->u.val, SO_O2V_PIN_STATE(outOptions) & MASK2VAL(pMsg->u.val));
     break;
   case HUB_MSG_T2N(HUB_MSG_TYPE_SET_BR): {
@@ -1051,7 +1057,13 @@ BOOL ComPort::Write(HUB_MSG *pMsg)
       }
     }
     break;
+  case HUB_MSG_T2N(HUB_MSG_TYPE_SLEEP):
+    //cerr << "Sleep for " << (pMsg->u.val) << " msecs" << endl;
+    Sleep(pMsg->u.val);
+    break;
+
   }
+
 
   return TRUE;
 }

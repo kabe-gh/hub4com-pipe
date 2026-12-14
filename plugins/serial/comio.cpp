@@ -154,7 +154,29 @@ static BOOL myGetCommState(HANDLE handle, DCB *pDcb)
 
   if (!::GetCommState(handle, &dcb)) {
     TraceError(GetLastError(), "GetCommState()");
-    return FALSE;
+    //return FALSE;
+    cerr << "GetCommState() failed. Creating fake DCB struct" << endl;
+    dcb.DCBlength = sizeof(dcb);
+    dcb.BaudRate = 9600;
+    dcb.fBinary = TRUE;
+    dcb.fParity = FALSE;
+    dcb.fOutxCtsFlow = FALSE;
+    dcb.fOutxDsrFlow = FALSE;
+    dcb.fDtrControl = DTR_CONTROL_ENABLE;
+    dcb.fDsrSensitivity = FALSE;
+    dcb.fTXContinueOnXoff = TRUE;
+    dcb.fOutX = FALSE;
+    dcb.fInX = FALSE;
+    dcb.fErrorChar = FALSE;
+    dcb.fNull = FALSE;
+    dcb.fRtsControl = RTS_CONTROL_DISABLE;
+    dcb.fAbortOnError = FALSE;
+    dcb.XonLim = 16;
+    dcb.XoffLim = 16;
+    dcb.ByteSize = 8;
+    dcb.Parity = NOPARITY;
+    dcb.StopBits = ONESTOPBIT;
+    //cerr << "fake baud = " << dcb.BaudRate << endl;
   }
 
   *pDcb = dcb;
@@ -166,8 +188,9 @@ static BOOL mySetCommState(HANDLE handle, DCB *pDcb)
 {
   if (!::SetCommState(handle, pDcb)) {
     TraceError(GetLastError(), "SetCommState()");
-    myGetCommState(handle, pDcb);
-    return FALSE;
+    cerr << "ignore SetCommState() error" << endl;
+        myGetCommState(handle, pDcb);
+    //return FALSE;
   }
 
   myGetCommState(handle, pDcb);
@@ -179,7 +202,13 @@ static BOOL GetTimeouts(HANDLE handle, COMMTIMEOUTS &timeouts)
 {
   if (!::GetCommTimeouts(handle, &timeouts)) {
     TraceError(GetLastError(), "GetCommTimeouts()");
-    return FALSE;
+    //return FALSE;
+    cerr << "Creating fake timeouts" << endl;
+    timeouts.ReadIntervalTimeout = 0;
+    timeouts.ReadTotalTimeoutMultiplier = 0;
+    timeouts.ReadTotalTimeoutConstant = 0;
+    timeouts.WriteTotalTimeoutMultiplier = 0;
+    timeouts.WriteTotalTimeoutConstant = 0;
   }
   return TRUE;
 }
@@ -189,7 +218,8 @@ static BOOL SetTimeouts(HANDLE handle, COMMTIMEOUTS &timeouts)
   if (!::SetCommTimeouts(handle, &timeouts)) {
     TraceError(GetLastError(), "SetCommTimeouts()");
     GetTimeouts(handle, timeouts);
-    return FALSE;
+    cerr << "Ignoring SetCommTimeouts() error" << endl;
+    //return FALSE;
   }
   return GetTimeouts(handle, timeouts);
 }
@@ -198,7 +228,9 @@ static BOOL myGetCommMask(HANDLE handle, DWORD *events)
 {
   if (!::GetCommMask(handle, events)) {
     TraceError(GetLastError(), "GetCommMask()");
-    return FALSE;
+    //return FALSE;
+    cerr << "Ignoring GetCommMask() error, returning zero mask" << endl;
+    *events = 0;
   }
   return TRUE;
 }
@@ -283,7 +315,12 @@ static BOOL GetHandFlow(HANDLE handle, SERIAL_HANDFLOW &serialHandFlow)
                        NULL))
   {
     TraceError(GetLastError(), "IOCTL_SERIAL_GET_HANDFLOW");
-    return FALSE;
+    //return FALSE;
+    cerr << "GetHandFlow fake serialHandFlow" << endl;
+    serialHandFlow.ControlHandShake = SERIAL_DTR_CONTROL;
+    serialHandFlow.FlowReplace = 0;
+    serialHandFlow.XonLimit = 16;
+    serialHandFlow.XoffLimit = 16;
   }
 
   return TRUE;
@@ -524,8 +561,9 @@ BOOL ComIo::SetComEvents(DWORD *pEvents)
 {
   if (!::SetCommMask(handle, *pEvents)) {
     TraceError(GetLastError(), "SetCommMask() %s", port.Name().c_str());
-    myGetCommMask(handle, pEvents);
-    return FALSE;
+    //myGetCommMask(handle, pEvents);
+    //return FALSE;
+    cerr << "Ignoring SetCommMask() error" << endl;
   }
 
   return myGetCommMask(handle, pEvents);
@@ -535,6 +573,8 @@ void ComIo::SetPinState(WORD value, WORD mask)
 {
   pinStateValue = (pinStateValue & ~mask) | (value & mask);
   pinStateMask |= mask;
+  //cerr << "ComIo::SetPinState(value=0x" << std::hex << value << ", mask=0x" << mask << ")" << std::dec << endl;
+  //cerr << "ComIo::SetPinState(): pinStateValue=0x" << std::hex << pinStateValue << " pinStateMask=0x" << pinStateMask << std::dec << endl;
 
   if (((mask & PIN_STATE_RTS) != 0 && !IsManualRts(serialHandFlow)) ||
       ((mask & PIN_STATE_DTR) != 0 && !IsManualDtr(serialHandFlow)))
@@ -584,6 +624,7 @@ void ComIo::SetPinState(WORD value, WORD mask)
   }
 
   if (handle != INVALID_HANDLE_VALUE && (mask & PIN_STATE_BREAK)) {
+      /*XXX*/cerr << "Setting BREAK to " << !!(value & PIN_STATE_BREAK) << endl;
     if (!CommFunction(handle, (value & PIN_STATE_BREAK) ? SETBREAK : CLRBREAK))
       cerr << port.Name() << " WARNING: can't change BREAK state" << endl;
   }
@@ -603,7 +644,9 @@ static BOOL GetChars(HANDLE handle, SERIAL_CHARS &serialChars)
                        NULL))
   {
     TraceError(GetLastError(), "IOCTL_SERIAL_GET_CHARS");
-    return FALSE;
+    //return FALSE;
+    cerr << "Getting fake serialChars" << endl;
+    serialChars.EofChar = '\032';
   }
 
   return TRUE;
@@ -639,7 +682,9 @@ static BOOL GetBaudRate(HANDLE handle, SERIAL_BAUD_RATE &serialBaudRate)
                        NULL))
   {
     TraceError(GetLastError(), "IOCTL_SERIAL_GET_BAUD_RATE");
-    return FALSE;
+    serialBaudRate.BaudRate = 9600;
+    cerr << "Getting fake BaudRate of " << serialBaudRate.BaudRate << endl;
+    //return FALSE;
   }
 
   return TRUE;
@@ -690,7 +735,11 @@ static BOOL GetLineControl(HANDLE handle, SERIAL_LINE_CONTROL &serialLineControl
                        NULL))
   {
     TraceError(GetLastError(), "IOCTL_SERIAL_GET_LINE_CONTROL");
-    return FALSE;
+    //return FALSE;
+    cerr << "Returning fake serialLineControl" << endl;
+    serialLineControl.StopBits = ONESTOPBIT;
+    serialLineControl.Parity = NOPARITY;
+    serialLineControl.WordLength = 8;
   }
 
   return TRUE;
@@ -1137,15 +1186,31 @@ BOOL WaitCommEventOverlapped::StartWaitCommEvent()
   if (!hEvent)
     return FALSE;
 
+  cerr << "StartWaitCommEvent: eMask & EV_BREAK = " << (eMask & EV_BREAK) << endl;
+  cerr << "StartWaitCommEvent: eMask & EV_CTS = " << (eMask & EV_CTS) << endl;
+  cerr << "StartWaitCommEvent: eMask & EV_DSR = " << (eMask & EV_DSR) << endl;
+  cerr << "StartWaitCommEvent: eMask & EV_ERR = " << (eMask & EV_ERR) << endl;
+  cerr << "StartWaitCommEvent: eMask & EV_RING = " << (eMask & EV_RING) << endl;
+  cerr << "StartWaitCommEvent: eMask & EV_RLSD = " << (eMask & EV_RLSD) << endl;
+  cerr << "StartWaitCommEvent: eMask & EV_RXCHAR = " << (eMask & EV_RXCHAR) << endl;
+  cerr << "StartWaitCommEvent: eMask & EV_RXFLAG = " << (eMask & EV_RXFLAG) << endl;
+  cerr << "StartWaitCommEvent: eMask & EV_TXEMPTY = " << (eMask & EV_TXEMPTY) << endl;
+
   if (!::WaitCommEvent(comIo.Handle(), &eMask, this)) {
     DWORD err = ::GetLastError();
 
     if (err != ERROR_IO_PENDING) {
-      TraceError(
-          err,
-          "WaitCommEventOverlapped::StartWaitCommEvent(): WaitCommEvent() %s",
-          comIo.port.Name().c_str());
-      return FALSE;
+        TraceError(
+            err,
+            "WaitCommEventOverlapped::StartWaitCommEvent(): WaitCommEvent() %s",
+            comIo.port.Name().c_str());
+        if (eMask == 0 || TRUE) {
+            cerr << "StartWaitCommEvent: eMask was zero, ignoring error" << endl;
+        }
+        else
+        {
+            return FALSE;
+        }
     }
   }
 

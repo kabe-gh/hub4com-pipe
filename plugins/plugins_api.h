@@ -180,6 +180,7 @@ extern "C" {
 #define HUB_MSG_TYPE_PURGE_TX_IN   (22  | HUB_MSG_UNION_TYPE_NONE)
 #define HUB_MSG_TYPE_PURGE_TX      (23  | HUB_MSG_UNION_TYPE_NONE)
 #define HUB_MSG_TYPE_TICK          (24  | HUB_MSG_UNION_TYPE_HVAL2)
+#define HUB_MSG_TYPE_SLEEP         (25  | HUB_MSG_UNION_TYPE_VAL | HUB_MSG_VAL_TYPE_UINT)
 /*******************************************************************/
 typedef struct _HUB_MSG {
   DWORD type;

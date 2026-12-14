@@ -19,6 +19,9 @@
  *
  *
  * $Log: telnet.cpp,v $
+ * - 2026/12/24 kabe
+ * Implement telnet break
+ * 
  * Revision 1.7  2011/07/28 13:42:20  vfrolov
  * Implemented --ascii-cr-padding option
  *
@@ -58,6 +61,9 @@ static const char *code2name(unsigned code)
       break;
     case TelnetProtocol::cdNOP:
       return "NOP";
+      break;
+    case TelnetProtocol::cdBREAK:
+      return "BREAK";
       break;
     case TelnetProtocol::cdSB:
       return "SB";
@@ -220,6 +226,20 @@ HUB_MSG *TelnetProtocol::Decode(HUB_MSG *pMsg)
           case cdDONT:
             code = ch;
             state = stOption;
+            break;
+          case cdBREAK:
+            cout << name << " RECV: " << code2name(ch) << endl;
+            pMsg = FlushDecodedStream(pMsg);
+            if (!pMsg) return pMsg;
+            //pMsg = pMsgInsertVal(pMsg, HUB_MSG_TYPE_BREAK_STATUS, 1); //not implemented!
+            pMsg = pMsgInsertVal(pMsg, HUB_MSG_TYPE_SET_PIN_STATE, PIN_STATE_BREAK | VAL2MASK(PIN_STATE_BREAK));
+            if (!pMsg) return pMsg;
+            pMsg = pMsgInsertVal(pMsg, HUB_MSG_TYPE_SLEEP, 10); //millisecs; enough for BREAK in 1200 baud
+            if (!pMsg) return pMsg;
+            //pMsg = pMsgInsertVal(pMsg, HUB_MSG_TYPE_BREAK_STATUS, 0); //not implemented!
+            pMsg = pMsgInsertVal(pMsg, HUB_MSG_TYPE_SET_PIN_STATE, 0 | VAL2MASK(PIN_STATE_BREAK));
+            if (!pMsg) return pMsg;
+            state = stData;
             break;
           default:
             cout << name << " RECV: unknown code " << (unsigned)ch << endl;
