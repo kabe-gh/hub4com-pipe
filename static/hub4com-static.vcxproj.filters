@@ -1,0 +1,416 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="hub4com">
+      <UniqueIdentifier>{e6d0b63e-90aa-4764-a8c2-9521450c93a2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="hub4com\Header Files">
+      <UniqueIdentifier>{ef1515f1-791c-46b9-9edd-cbbcf2f95a05}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="hub4com\Source Files">
+      <UniqueIdentifier>{3c040515-b301-4026-803e-87423193c0b4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="hub4com\Resource Files">
+      <UniqueIdentifier>{c843c1dd-0cbf-4e36-835f-cf4edfc3fb78}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="filter-telnet">
+      <UniqueIdentifier>{06650678-a8c1-494c-ab48-d55cbeb0abce}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="filter-telnet\Header Files">
+      <UniqueIdentifier>{508eb941-304b-4670-8d62-1aeaf5717b79}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="filter-telnet\Source Files">
+      <UniqueIdentifier>{9d05161e-ba91-437f-b487-583db7ff7579}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="port-serial">
+      <UniqueIdentifier>{0f7e1e21-9544-4976-8e47-42dc5dee549c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="port-serial\Header Files">
+      <UniqueIdentifier>{606509da-538a-46aa-9b45-977769e9a0ac}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="port-serial\Source Files">
+      <UniqueIdentifier>{77186ec4-c1ff-49de-bdd7-8e9a6d491300}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="filter-escparse">
+      <UniqueIdentifier>{7a424679-eda8-4b68-8dad-59a62dd720d5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="filter-escparse\Header Files">
+      <UniqueIdentifier>{0bfba5c7-b624-4de4-a7ee-aa6f86ae5de2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="filter-escparse\Source Files">
+      <UniqueIdentifier>{6af1c1bb-2b98-4e8f-91ed-5ac2d6941f7c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="filter-awakseq">
+      <UniqueIdentifier>{eed3c5f4-196f-478c-8959-c86cc2fdbedf}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="filter-awakseq\Header Files">
+      <UniqueIdentifier>{e8ec8f31-17a6-4745-8b33-146f8612626b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="filter-awakseq\Source Files">
+      <UniqueIdentifier>{db812589-e33b-4dd7-bf4d-0985a08a65b1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="filter-echo">
+      <UniqueIdentifier>{3af647ab-6422-4e2b-bb05-7892b2541394}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="filter-echo\Header Files">
+      <UniqueIdentifier>{17059906-162d-4610-a3f8-8e88b2255d40}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="filter-echo\Source Files">
+      <UniqueIdentifier>{9f19c0cd-e7bc-413d-9eb6-740b1e09aafd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="filter-escinsert">
+      <UniqueIdentifier>{8661b640-16a2-4b34-9b47-b58b0477834d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="filter-escinsert\Header Files">
+      <UniqueIdentifier>{d1a6c3fc-34c0-4605-90f6-1f4bbd55463d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="filter-escinsert\Source Files">
+      <UniqueIdentifier>{8110095f-1fd7-4e0d-9731-630213879e54}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="port-tcp">
+      <UniqueIdentifier>{aa77c186-f086-498d-a6d1-d60cf0a5bb26}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="port-tcp\Header Files">
+      <UniqueIdentifier>{4b3d9198-3bc3-44f2-80fa-8f4b184d77c4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="port-tcp\Source Files">
+      <UniqueIdentifier>{ae63a1bf-5318-4fe2-a56d-4820f90fcdcc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="filter-linectl">
+      <UniqueIdentifier>{0fe08834-7d88-4b4f-843e-5b43a6f2eb10}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="filter-linectl\Header Files">
+      <UniqueIdentifier>{ddb34885-9363-4588-9ff2-a92b40308089}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="filter-linectl\Source Files">
+      <UniqueIdentifier>{6712e8d8-bff4-4c00-859d-6010659eaff6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="filter-lsrmap">
+      <UniqueIdentifier>{06c090df-7ccd-4360-a5c2-1a7a02e8b8e4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="filter-lsrmap\Header Files">
+      <UniqueIdentifier>{0bb712ed-0292-463b-b9e8-9890a068dc8c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="filter-lsrmap\Source Files">
+      <UniqueIdentifier>{e29e94d6-1f8d-4a9e-8923-48d8aa01bee5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="filter-pin2con">
+      <UniqueIdentifier>{859785b3-739f-4045-a0ca-1b32f311799e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="filter-pin2con\Header Files">
+      <UniqueIdentifier>{1d906a59-1fc6-4e47-9010-f55b3932e6e0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="filter-pin2con\Source Files">
+      <UniqueIdentifier>{927919ff-1044-4da8-b228-acf84f6e0806}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="filter-trace">
+      <UniqueIdentifier>{72fafb7a-f77e-4e62-ade6-7454792bad2d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="filter-trace\Header Files">
+      <UniqueIdentifier>{9ea97289-daea-4216-b25d-8050e109ac92}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="filter-trace\Source Files">
+      <UniqueIdentifier>{2034d634-630a-4ea3-a499-ec5b40f0263b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="filter-pinmap">
+      <UniqueIdentifier>{f904ad75-ecd5-46ff-9b43-45189a1ff0fa}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="filter-pinmap\Header Files">
+      <UniqueIdentifier>{de733676-6f7d-481b-a0b9-3cf1a23d6684}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="filter-pinmap\Source Files">
+      <UniqueIdentifier>{1c0a2455-f7ba-4c47-a814-d7631496b12c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="filter-tag">
+      <UniqueIdentifier>{76791f52-42f1-494b-90e7-71a41a7b5f61}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="filter-tag\Header Files">
+      <UniqueIdentifier>{060be7e2-7202-4097-b102-555e31486085}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="filter-tag\Source Files">
+      <UniqueIdentifier>{aa5b1100-f1b1-46f6-99de-017327f7c687}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="port-connector">
+      <UniqueIdentifier>{4bd1697b-a0aa-4f64-8a4c-bfd2973a4e31}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="port-connector\Header Files">
+      <UniqueIdentifier>{4f48fa21-7b99-4324-8149-2d0a27702ed4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="port-connector\Source Files">
+      <UniqueIdentifier>{2faeffa8-1072-4f52-b29f-6bab37933e25}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="filter-crypt">
+      <UniqueIdentifier>{a07a957d-9c2d-4364-930f-dab21cca0c46}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="filter-crypt\Header Files">
+      <UniqueIdentifier>{24daadfb-9339-45e5-bfe2-52094b9d1370}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="filter-crypt\Source Files">
+      <UniqueIdentifier>{7ddd19f7-4e87-4adf-adc5-6929f616c8fa}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="filter-purge">
+      <UniqueIdentifier>{dc2db81f-faa2-4a05-b87e-ecfa3febe4cc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="filter-purge\Header Files">
+      <UniqueIdentifier>{cbff689a-9aae-4aa4-9e0b-9e1e4e2652bd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="filter-purge\Source Files">
+      <UniqueIdentifier>{ad884687-aee2-4e08-a578-df3b032387d4}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\bufutils.h">
+      <Filter>hub4com\Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\comhub.h">
+      <Filter>hub4com\Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\export.h">
+      <Filter>hub4com\Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\filter.h">
+      <Filter>hub4com\Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\filters.h">
+      <Filter>hub4com\Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\hubmsg.h">
+      <Filter>hub4com\Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\plugins.h">
+      <Filter>hub4com\Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\plugins\plugins_api.h">
+      <Filter>hub4com\Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\port.h">
+      <Filter>hub4com\Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\precomp.h">
+      <Filter>hub4com\Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\route.h">
+      <Filter>hub4com\Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\static.h">
+      <Filter>hub4com\Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\timer.h">
+      <Filter>hub4com\Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\utils.h">
+      <Filter>hub4com\Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\version.h">
+      <Filter>hub4com\Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\plugins\telnet\import.h">
+      <Filter>filter-telnet\Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\plugins\telnet\opt_comport.h">
+      <Filter>filter-telnet\Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\plugins\telnet\opt_termtype.h">
+      <Filter>filter-telnet\Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\plugins\telnet\precomp.h">
+      <Filter>filter-telnet\Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\plugins\telnet\telnet.h">
+      <Filter>filter-telnet\Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\plugins\serial\comio.h">
+      <Filter>port-serial\Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\plugins\serial\comparams.h">
+      <Filter>port-serial\Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\plugins\serial\comport.h">
+      <Filter>port-serial\Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\plugins\serial\import.h">
+      <Filter>port-serial\Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\plugins\serial\precomp.h">
+      <Filter>port-serial\Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\plugins\escparse\precomp.h">
+      <Filter>filter-escparse\Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\plugins\awakseq\precomp.h">
+      <Filter>filter-awakseq\Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\plugins\echo\precomp.h">
+      <Filter>filter-echo\Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\plugins\escinsert\precomp.h">
+      <Filter>filter-escinsert\Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\plugins\tcp\comio.h">
+      <Filter>port-tcp\Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\plugins\tcp\comparams.h">
+      <Filter>port-tcp\Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\plugins\tcp\comport.h">
+      <Filter>port-tcp\Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\plugins\tcp\import.h">
+      <Filter>port-tcp\Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\plugins\tcp\precomp.h">
+      <Filter>port-tcp\Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\plugins\linectl\precomp.h">
+      <Filter>filter-linectl\Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\plugins\lsrmap\precomp.h">
+      <Filter>filter-lsrmap\Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\plugins\pin2con\precomp.h">
+      <Filter>filter-pin2con\Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\plugins\trace\precomp.h">
+      <Filter>filter-trace\Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\plugins\pinmap\precomp.h">
+      <Filter>filter-pinmap\Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\plugins\tag\precomp.h">
+      <Filter>filter-tag\Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\plugins\connector\comport.h">
+      <Filter>port-connector\Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\plugins\connector\import.h">
+      <Filter>port-connector\Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\plugins\connector\precomp.h">
+      <Filter>port-connector\Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\plugins\crypt\precomp.h">
+      <Filter>filter-crypt\Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\plugins\purge\precomp.h">
+      <Filter>filter-purge\Header Files</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\comhub.cpp">
+      <Filter>hub4com\Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\export.cpp">
+      <Filter>hub4com\Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\filters.cpp">
+      <Filter>hub4com\Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\hub4com.cpp">
+      <Filter>hub4com\Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\hubmsg.cpp">
+      <Filter>hub4com\Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\plugins.cpp">
+      <Filter>hub4com\Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\port.cpp">
+      <Filter>hub4com\Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\route.cpp">
+      <Filter>hub4com\Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\static.cpp">
+      <Filter>hub4com\Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\timer.cpp">
+      <Filter>hub4com\Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\utils.cpp">
+      <Filter>hub4com\Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\plugins\telnet\filter.cpp">
+      <Filter>filter-telnet\Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\plugins\telnet\opt_comport.cpp">
+      <Filter>filter-telnet\Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\plugins\telnet\opt_termtype.cpp">
+      <Filter>filter-telnet\Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\plugins\telnet\telnet.cpp">
+      <Filter>filter-telnet\Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\plugins\serial\comio.cpp">
+      <Filter>port-serial\Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\plugins\serial\comparams.cpp">
+      <Filter>port-serial\Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\plugins\serial\comport.cpp">
+      <Filter>port-serial\Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\plugins\serial\port.cpp">
+      <Filter>port-serial\Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\plugins\escparse\filter.cpp">
+      <Filter>filter-escparse\Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\plugins\awakseq\filter.cpp">
+      <Filter>filter-awakseq\Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\plugins\echo\filter.cpp">
+      <Filter>filter-echo\Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\plugins\escinsert\filter.cpp">
+      <Filter>filter-escinsert\Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\plugins\tcp\comio.cpp">
+      <Filter>port-tcp\Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\plugins\tcp\comparams.cpp">
+      <Filter>port-tcp\Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\plugins\tcp\comport.cpp">
+      <Filter>port-tcp\Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\plugins\tcp\port.cpp">
+      <Filter>port-tcp\Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\plugins\linectl\filter.cpp">
+      <Filter>filter-linectl\Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\plugins\lsrmap\filter.cpp">
+      <Filter>filter-lsrmap\Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\plugins\pin2con\filter.cpp">
+      <Filter>filter-pin2con\Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\plugins\trace\filter.cpp">
+      <Filter>filter-trace\Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\plugins\pinmap\filter.cpp">
+      <Filter>filter-pinmap\Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\plugins\tag\filter.cpp">
+      <Filter>filter-tag\Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\plugins\connector\comport.cpp">
+      <Filter>port-connector\Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\plugins\connector\port.cpp">
+      <Filter>port-connector\Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\plugins\crypt\filter.cpp">
+      <Filter>filter-crypt\Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\plugins\purge\filter.cpp">
+      <Filter>filter-purge\Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="..\hub4com.rc">
+      <Filter>hub4com\Resource Files</Filter>
+    </ResourceCompile>
+  </ItemGroup>
+</Project>
