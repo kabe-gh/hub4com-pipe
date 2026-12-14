@@ -41,6 +41,34 @@ TESTING
 EXAMPLES OF USAGE
 =================
 
+Redirecting named pipe of Hyper-V guest to physical COM
+-------------------------------------------------------
+
+Hyper-V guests can redirect their local COM port to a named pipe,
+but not directly to physical COM port on the host.
+To accomplish this, invoke hub2com.exe on host as below:
+
+hub4com --create-filter=trace,com,COM --add-filters=0:com --add-filters=1:com --octs=off \\.\pipe\COM10 --baud=19200 COM1
+
+Baud rate of the physical COM port is set by --baud option above.
+Named pipe does not have baud rate settings.
+
+Note that named pipe is not capable of BREAK signal,
+so you cannot send/receive BREAK to/from the guest.
+
+
+Exposing named pipe of Hyper-V guest as telnet server
+-----------------------------------------------------
+
+To connect gdb from another host/guest to Hyper-V guest via TCP
+by gdb "remote <host>:10232", invoke below on the host:
+
+hub4com --create-filter=trace,com,COM --add-filters=0:com --create-filter=trace,tcp,TCP --create-filter=telnet,tcp,telnet:"--comport=server --suppress-echo=yes" --add-filters=1:tcp --octs=off \\.\pipe\COM11 --use-driver=tcp 10232
+
+Note that named pipe is not capable of BREAK signal,
+so you cannot send/receive BREAK to/from the guest.
+
+
 GPS hub
 -------
 
